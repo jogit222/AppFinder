@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 500 Project Vault - Web Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .progress-line { height: 4px; background: #1e293b; border-radius: 2px; overflow: hidden; }
+        .progress-fill { height: 100%; transition: width 0.5s ease-out; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">
+                Web Architect Journey
+            </h1>
+            <p class="text-slate-400 text-lg">500 Web-Only Projects to Master the Browser.</p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="glass p-4 rounded-2xl text-center">
+                <div id="stat-current" class="text-2xl font-bold text-cyan-400">1</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-500">Tier</div>
+            </div>
+            <div class="glass p-4 rounded-2xl text-center border-emerald-500/30">
+                <div id="stat-done" class="text-2xl font-bold text-emerald-400">0</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-500">Built</div>
+            </div>
+            <div class="glass p-4 rounded-2xl text-center">
+                <div id="stat-percent" class="text-2xl font-bold text-blue-400">0%</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-500">Web Mastery</div>
+            </div>
+        </div>
+
+        <div class="mb-8 px-2">
+            <div class="flex justify-between text-[10px] text-slate-500 uppercase font-bold mb-2 tracking-widest">
+                <span>Developer Roadmap</span>
+                <span id="progress-text">0 / 500</span>
+            </div>
+            <div class="progress-line">
+                <div id="progress-bar" class="progress-fill bg-gradient-to-r from-cyan-500 to-blue-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Current Focus Card -->
+        <div id="project-card" class="glass rounded-3xl p-8 mb-8 min-h-[320px] flex flex-col justify-center transition-all duration-300 border-l-4 border-cyan-500">
+            <div id="display-state">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <span id="proj-difficulty" class="px-3 py-1 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/20 uppercase tracking-tighter">DIFFICULTY</span>
+                        <span id="proj-category" class="text-slate-500 text-xs font-semibold uppercase tracking-widest">Web Category</span>
+                    </div>
+                    <span id="proj-index" class="text-slate-600 font-mono text-xs font-bold">#001</span>
+                </div>
+                <h2 id="proj-title" class="text-3xl font-bold mb-4 text-white leading-tight">Project Title</h2>
+                <p id="proj-desc" class="text-slate-300 text-lg mb-8 leading-relaxed">Description...</p>
+                <div class="bg-slate-900/60 p-5 rounded-2xl border border-white/5">
+                    <span class="text-[10px] text-slate-500 block mb-2 font-bold uppercase tracking-widest">Web API / Tech Stack</span>
+                    <p id="proj-concepts" class="text-cyan-400 font-mono text-sm leading-relaxed">Concepts...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-col gap-4 items-center">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button id="btn-complete" onclick="markComplete()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-4 px-12 rounded-2xl transition-all active:scale-95 shadow-xl shadow-cyan-900/30 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Deploy & Finish
+                </button>
+            </div>
+            
+            <button onclick="resetProgress()" class="mt-4 text-slate-500 hover:text-red-400 text-[10px] font-semibold uppercase tracking-widest px-4 py-2 transition-colors flex items-center gap-2">
+                Factory Reset
+            </button>
+        </div>
+
+        <!-- Curriculum Directory -->
+        <div class="mt-16 pt-8 border-t border-white/5">
+            <h3 class="text-xl font-bold text-white mb-6">Full Web Roadmap (500 Projects)</h3>
+            <div class="relative mb-6">
+                <input type="text" id="search" placeholder="Search web apps, APIs, or designs..." oninput="renderList()" class="w-full bg-slate-900/50 border border-white/10 rounded-2xl px-5 py-4 focus:outline-none focus:border-cyan-500 text-slate-300 transition-all">
+            </div>
+            <div id="project-list" class="grid grid-cols-1 gap-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                <!-- List items populate here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const THEMES = [
+            { name: "Frontend Mastery", cats: ["UI/UX", "CSS Animation", "Layouts"] },
+            { name: "Browser App Engineering", cats: ["Web APIs", "State Management", "Logic"] },
+            { name: "Web Game Dev", cats: ["Canvas 2D", "Three.js", "Web Audio"] },
+            { name: "Live Data & Cloud", cats: ["REST APIs", "Fetch", "JSON Storage"] },
+            { name: "Web Security & Performance", cats: ["Client-Side Security", "Encryption", "Caching"] },
+            { name: "Cutting-Edge Browser Tech", cats: ["Web Workers", "PWA", "WebAssembly", "WebRTC"] }
+        ];
+
+        // 40 Unique Hand-picked Web-Only Projects
+        const SPECIFIC_TITLES = [
+            "Static HTML Portfolio", "JS Background Flipper", "DOM Clicker Game", "CSS Grid Emoji Gallery", "Flexbox Bio Site", "JS Digital Clock", "Random Guessing App", "API Quote Board", "Local Storage Todo", "JS Length Converter",
+            "Full-Width Calculator", "Live Weather Dashboard", "Browser Expense Tracker", "Recipe Search Portal", "Live Markdown Editor", "Client-Side Encrypted Diary", "Flip-Card Quiz Engine", "Regex Password Generator", "Canvas Snake Classic", "GitHub Profile Explorer",
+            "Custom HTML5 Video UI", "Client-Side Data Grid", "P2P WebRTC Chat", "Canvas Dijkstra Visualizer", "Local Inventory Manager", "CSS Filter Lab", "Drag-and-Drop Kanban", "Blockchain Block Visualizer", "Colab Neural Net Demo", "Browser Syntax Parser",
+            "Three.js Solar System", "Web Desktop OS Simulator", "Sudoku Solver App", "Web Audio Synthesizer", "Progressive Habit App", "Websocket Stock Ticker", "Rich Text Workspace", "Portfolio SPA V2", "Canvas Platformer Engine", "Matter.js Physics Sandbox"
+        ];
+
+        const ADJECTIVES = ["Responsive", "Async", "Secure", "Animated", "Fluid", "Decentralized", "Atomic", "Optimized", "Real-time", "Hybrid", "Modular", "Serverless", "Adaptive", "Intuitive", "Cloud", "Browser", "Parallel", "Static"];
+        const NOUNS = ["Interface", "Portal", "Dashboard", "Platform", "Viewer", "Controller", "Service", "Protocol", "Framework", "Canvas", "Workspace", "Toolkit", "Gateway", "Engine", "Lab", "Hub", "Node"];
+
+        const generateProject = (i) => {
+            if (i <= SPECIFIC_TITLES.length) {
+                const title = SPECIFIC_TITLES[i-1];
+                let diff = "Easy";
+                if (i > 10) diff = "Intermediate";
+                if (i > 25) diff = "Hard";
+                return {
+                    id: i,
+                    title: title,
+                    desc: `Develop a browser-based ${title.toLowerCase()}. Must be fully functional within a single HTML/JS environment or a Colab notebook for data-heavy logic.`,
+                    concepts: "HTML5, ES6+, Web APIs",
+                    cat: "Web Core",
+                    diff: diff
+                };
+            }
+
+            const seed = i * 1337;
+            const adj = ADJECTIVES[seed % ADJECTIVES.length];
+            const noun = NOUNS[(seed >> 2) % NOUNS.length];
+            const themeIndex = Math.floor((i-1) / 85);
+            const theme = THEMES[themeIndex] || THEMES[THEMES.length - 1];
+            const category = theme.cats[seed % theme.cats.length];
+            
+            let difficulty = "Easy";
+            if (i > 100) difficulty = "Intermediate";
+            if (i > 250) difficulty = "Hard";
+            if (i > 450) difficulty = "Impossible";
+
+            // Specialized descriptions based on difficulty and web context
+            let detail = `using the ${category} standard.`;
+            if (difficulty === "Impossible") detail = `requiring advanced ${category} optimization and low-level browser APIs.`;
+            if (i > 300 && theme.name.includes("Cloud")) detail = `integrating with external public APIs or Colab-based processing.`;
+
+            return {
+                id: i,
+                title: `${adj} ${noun} ${i}`,
+                desc: `Build a ${adj.toLowerCase()} ${category.toLowerCase()} ${noun.toLowerCase()} ${detail}`,
+                concepts: `${category}, Modern Web Workflows`,
+                cat: theme.name,
+                diff: difficulty
+            };
+        };
+
+        const PROJECT_LIST = Array.from({length: 500}, (_, i) => generateProject(i + 1));
+
+        let currentIndex = parseInt(localStorage.getItem('v_idx') || '0');
+        let completed = JSON.parse(localStorage.getItem('v_done') || '[]');
+
+        function updateUI() {
+            const currentProj = PROJECT_LIST[currentIndex] || PROJECT_LIST[0];
+            
+            document.getElementById('stat-current').innerText = currentProj.id;
+            document.getElementById('stat-done').innerText = completed.length;
+            const progress = (completed.length / 500) * 100;
+            document.getElementById('stat-percent').innerText = Math.round(progress) + '%';
+            
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').innerText = `${completed.length} / 500`;
+
+            document.getElementById('proj-title').innerText = currentProj.title;
+            document.getElementById('proj-desc').innerText = currentProj.desc;
+            document.getElementById('proj-concepts').innerText = currentProj.concepts;
+            document.getElementById('proj-category').innerText = currentProj.cat;
+            document.getElementById('proj-index').innerText = `#${String(currentProj.id).padStart(3, '0')}`;
+            
+            const badge = document.getElementById('proj-difficulty');
+            badge.innerText = currentProj.diff;
+            
+            const colors = {
+                "Easy": "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+                "Intermediate": "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+                "Hard": "bg-orange-500/20 text-orange-400 border-orange-500/30",
+                "Impossible": "bg-purple-500/20 text-purple-400 border-purple-500/30"
+            };
+            badge.className = `px-3 py-1 rounded-full text-[10px] font-bold border uppercase tracking-tighter ${colors[currentProj.diff]}`;
+
+            renderList();
+        }
+
+        function markComplete() {
+            const title = PROJECT_LIST[currentIndex].title;
+            if (!completed.includes(title)) {
+                completed.push(title);
+                localStorage.setItem('v_done', JSON.stringify(completed));
+            }
+            if (currentIndex < 499) {
+                currentIndex++;
+                localStorage.setItem('v_idx', currentIndex);
+            }
+            updateUI();
+        }
+
+        function jumpTo(index) {
+            currentIndex = index;
+            localStorage.setItem('v_idx', currentIndex);
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetProgress() {
+            if (confirm("Factory Reset? All levels of web project progress will be wiped.")) {
+                currentIndex = 0;
+                completed = [];
+                localStorage.clear();
+                updateUI();
+            }
+        }
+
+        function renderList() {
+            const list = document.getElementById('project-list');
+            const search = document.getElementById('search').value.toLowerCase();
+            list.innerHTML = '';
+
+            PROJECT_LIST.forEach((p, i) => {
+                const query = (p.title + p.concepts + p.cat + p.diff).toLowerCase();
+                if (query.includes(search)) {
+                    const done = completed.includes(p.title);
+                    const active = (currentIndex === i);
+                    
+                    const div = document.createElement('div');
+                    div.className = `p-4 rounded-2xl flex justify-between items-center transition-all ${done ? 'bg-emerald-500/5 border border-emerald-500/20' : (active ? 'bg-cyan-500/10 border border-cyan-500/40' : 'bg-white/5 border border-transparent')}`;
+                    
+                    div.innerHTML = `
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs font-mono font-bold ${done ? 'text-emerald-500' : 'text-slate-600'}">#${String(p.id).padStart(3, '0')}</span>
+                            <div class="flex flex-col">
+                                <span class="font-bold text-sm ${done ? 'text-emerald-400' : (active ? 'text-cyan-400' : 'text-slate-200')}">${p.title}</span>
+                                <span class="text-[9px] uppercase tracking-widest text-slate-500">${p.diff} • ${p.cat}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            ${done ? '<span class="bg-emerald-500 text-slate-900 text-[8px] font-black px-2 py-1 rounded-full">LIVE</span>' : ''}
+                            <button onclick="jumpTo(${i})" class="text-[10px] font-bold py-1.5 px-3 rounded-lg ${active ? 'bg-cyan-500 text-white' : 'bg-white/5 text-slate-400'} hover:scale-105 transition-transform">
+                                ${active ? 'Coding' : 'View'}
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(div);
+                }
+            });
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
